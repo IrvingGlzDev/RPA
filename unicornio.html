@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Find Unicorn Name — Simple</title>
+  <style>
+    body { background: #fff; font-family: Arial, sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+    .container { max-width: 420px; width:100%; border:1px solid #ccc; padding:20px; border-radius:8px; }
+    label { display:block; margin-top:10px; font-weight:bold; }
+    input, select, button { width:100%; padding:8px; margin-top:5px; box-sizing:border-box; }
+    button { background:#4CAF50; color:#fff; border:none; margin-top:15px; cursor:pointer; }
+    button:disabled { opacity:.6; cursor:not-allowed; }
+    button:hover { background:#43a047; }
+    .result { margin-top:20px; padding:10px; background:#f9f9f9; border:1px solid #ccc; border-radius:4px; min-height:30px; font-weight:bold; text-align:center; }
+    small { color:#666; display:block; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Find Your Unicorn Name</h2>
+    <label for="firstName">Nombre</label>
+    <input id="firstName" placeholder="Escribe tu nombre" />
+    <label for="birthMonth">Mes de nacimiento</label>
+    <select id="birthMonth">
+      <option value="">Selecciona…</option>
+      <option>Enero</option><option>Febrero</option><option>Marzo</option><option>Abril</option>
+      <option>Mayo</option><option>Junio</option><option>Julio</option><option>Agosto</option>
+      <option>Septiembre</option><option>Octubre</option><option>Noviembre</option><option>Diciembre</option>
+    </select>
+    <button id="generateBtn" disabled>Generar Nombre</button>
+    <div class="result" id="unicornName">—</div>
+    <small>IDs útiles para StudioX: <code>#firstName</code>, <code>#birthMonth</code>, <code>#generateBtn</code>, <code>#unicornName</code></small>
+  </div>
+  <script>
+    const firstName = document.getElementById('firstName');
+    const birthMonth = document.getElementById('birthMonth');
+    const generateBtn = document.getElementById('generateBtn');
+    const unicornName = document.getElementById('unicornName');
+    const prefixMap = {Enero:'Brillo', Febrero:'Luz', Marzo:'Aura', Abril:'Estrella', Mayo:'Nube', Junio:'Eco', Julio:'Rayo', Agosto:'Nébula', Septiembre:'Pétalo', Octubre:'Cometa', Noviembre:'Cenit', Diciembre:'Aurora'};
+    function validate(){ generateBtn.disabled = !(firstName.value.trim() && birthMonth.value); }
+    firstName.addEventListener('input', validate);
+    birthMonth.addEventListener('change', validate);
+    generateBtn.addEventListener('click', () => {
+      const name = firstName.value.trim(); const month = birthMonth.value;
+      const unicorn = `${prefixMap[month] || 'Eco'} ${name}`;
+      unicornName.textContent = unicorn;
+    });
+  </script>
+</body>
+</html>
